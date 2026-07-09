@@ -1,0 +1,82 @@
+@prefix :    <http://lastmileiq.org/onto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ─── Ontologia ────────────────────────────────────────────────────
+<http://lastmileiq.org/onto> a owl:Ontology ;
+    rdfs:label "LastMileIQ Delivery Ontology"@pt ;
+    rdfs:comment "Ontologia para otimização semântica de entregas de última milha"@pt .
+
+# ─── Classes: Entrega ──────────────────────────────────────────────
+:Entrega a owl:Class ; rdfs:label "Entrega"@pt .
+:EntregaExpressa  a owl:Class ; rdfs:subClassOf :Entrega ; rdfs:label "Entrega Expressa"@pt .
+:EntregaPadrao    a owl:Class ; rdfs:subClassOf :Entrega ; rdfs:label "Entrega Padrão"@pt .
+:EntregaEconomica a owl:Class ; rdfs:subClassOf :Entrega ; rdfs:label "Entrega Econômica"@pt .
+
+# ─── Classes: Produto ──────────────────────────────────────────────
+:Produto          a owl:Class ; rdfs:label "Produto"@pt .
+:ProdutoPerecivel a owl:Class ; rdfs:subClassOf :Produto ; rdfs:label "Produto Perecível"@pt .
+:ProdutoFragil    a owl:Class ; rdfs:subClassOf :Produto ; rdfs:label "Produto Frágil"@pt .
+:ProdutoVolumouso a owl:Class ; rdfs:subClassOf :Produto ; rdfs:label "Produto Volumoso"@pt .
+:ProdutoPadrao    a owl:Class ; rdfs:subClassOf :Produto ; rdfs:label "Produto Padrão"@pt .
+
+# ─── Classes: Cliente ──────────────────────────────────────────────
+:Cliente           a owl:Class ; rdfs:label "Cliente"@pt .
+:ClientePrioritario a owl:Class ; rdfs:subClassOf :Cliente ; rdfs:label "Cliente Prioritário"@pt .
+:ClientePadrao      a owl:Class ; rdfs:subClassOf :Cliente ; rdfs:label "Cliente Padrão"@pt .
+:ClienteEconomico   a owl:Class ; rdfs:subClassOf :Cliente ; rdfs:label "Cliente Econômico"@pt .
+
+# ─── Classes: Rota ─────────────────────────────────────────────────
+:Rota              a owl:Class ; rdfs:label "Rota"@pt .
+:RotaRefrigerada   a owl:Class ; rdfs:subClassOf :Rota ; rdfs:label "Rota Refrigerada"@pt .
+:RotaRestrita      a owl:Class ; rdfs:subClassOf :Rota ; rdfs:label "Rota com Restrição de Horário"@pt .
+:RotaRisco         a owl:Class ; rdfs:subClassOf :Rota ; rdfs:label "Rota em Área de Risco"@pt .
+:RotaPedagio       a owl:Class ; rdfs:subClassOf :Rota ; rdfs:label "Rota com Pedágio"@pt .
+
+# ─── Propriedades de Objeto ────────────────────────────────────────
+:requerTransporte a owl:ObjectProperty ;
+    rdfs:domain :ProdutoPerecivel ; rdfs:range :RotaRefrigerada ;
+    rdfs:label "requer transporte"@pt .
+
+:subjectTo a owl:ObjectProperty ;
+    rdfs:domain :ClientePrioritario ; rdfs:range :RotaRisco ;
+    rdfs:label "sujeito a restrição"@pt .
+
+:otimizaPor a owl:ObjectProperty ;
+    rdfs:domain :Entrega ; rdfs:range owl:Thing ;
+    rdfs:label "otimiza por"@pt .
+
+:evitaRota a owl:ObjectProperty ;
+    rdfs:domain :Produto ; rdfs:range :Rota ;
+    rdfs:label "evita rota"@pt .
+
+:temJanelaHorario a owl:DatatypeProperty ;
+    rdfs:domain :Entrega ; rdfs:range xsd:boolean ;
+    rdfs:label "tem janela de horário"@pt .
+
+# ─── Indivíduos e Restrições ───────────────────────────────────────
+:ProdutoPerecivel rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :requerTransporte ;
+    owl:allValuesFrom :RotaRefrigerada
+] .
+
+:ClientePrioritario rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :subjectTo ;
+    owl:allValuesFrom :RotaRisco
+] .
+
+:EntregaExpressa rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :otimizaPor ;
+    owl:hasValue "tempo"
+] .
+
+:EntregaEconomica rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :evitaRota ;
+    owl:allValuesFrom :RotaPedagio
+] .

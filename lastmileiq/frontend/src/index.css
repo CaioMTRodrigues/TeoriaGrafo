@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+
+  --bg-base:   #07101F;
+  --bg-panel:  #0D1B2F;
+  --bg-card:   #102038;
+  --border:    #1C3454;
+  --border-bright: #244268;
+
+  --blue:      #4F8EFF;
+  --teal:      #00C9A7;
+  --amber:     #FFB347;
+  --red:       #FF6B6B;
+  --purple:    #9B7CF4;
+
+  --text-primary:   #C8D8F0;
+  --text-secondary: #7B96B2;
+  --text-muted:     #3D5470;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; overflow: hidden; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+h1, h2, h3, .display { font-family: var(--font-display); }
+.mono, .metric, .node-id { font-family: var(--font-mono); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-bright); }
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+.edge-blocked {
+  animation: dash-flow 1s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.4); }
+}
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes flow-path {
+  to { stroke-dashoffset: -32; }
+}
+.edge-flow {
+  stroke-dasharray: 10 6;
+  animation: flow-path 0.9s linear infinite;
+}
+
+@keyframes glow-ring {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.node-glow {
+  animation: glow-ring 1.6s ease-in-out infinite;
+}
